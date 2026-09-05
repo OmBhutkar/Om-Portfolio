@@ -271,6 +271,9 @@ section{padding:var(--s9) 0}
 .pub-cta:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(26,86,219,.5)}
 .pub-cta-icon{font-size:1rem;transition:transform .25s}
 .pub-cta:hover .pub-cta-icon{transform:translateX(3px)}
+.pub-cta-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:var(--s4)}
+.pub-cta-secondary{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:var(--r-xl);background:transparent;color:var(--text-2);border:1px solid rgba(255,255,255,.06);text-decoration:none;font-weight:700}
+.pub-cta-secondary:hover{background:rgba(255,255,255,.02);color:var(--text)}
 
 .pub-right{
   padding:var(--s7) var(--s6);
@@ -423,6 +426,14 @@ section{padding:var(--s9) 0}
 .social-card-linkedin .social-card-arrow{border-color:rgba(96,165,250,.35);color:#93b8ff}
 .social-card-github .social-card-arrow{border-color:rgba(148,163,184,.35);color:#cbd5e1}
 
+/* IEEE social card */
+.social-card-ieee{background:linear-gradient(145deg,rgba(20,24,48,.95),rgba(11,43,116,.92));border-color:rgba(124,58,237,.28)}
+.social-card-ieee:hover{border-color:rgba(167,139,250,.45);box-shadow:0 14px 36px rgba(124,58,237,.18)}
+.social-card-icon-ieee{color:#E5E7EB}
+.social-card-ieee .social-card-icon{background:linear-gradient(145deg,rgba(124,58,237,.95),rgba(96,165,250,.9));border-color:rgba(124,58,237,.4)}
+.social-card-ieee .social-card-label{color:#cfc3ff}
+.social-card-ieee .social-card-value{display:block;color:var(--text-3);font-size:.85rem;margin-top:4px}
+
 /* FOOTER */
 footer{position:relative;z-index:10;border-top:1px solid var(--line);padding:var(--s5) var(--s6);display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;gap:var(--s4);flex-wrap:wrap}
 .footer-copy{font-size:.78rem;color:var(--text-3)}
@@ -474,6 +485,39 @@ footer{position:relative;z-index:10;border-top:1px solid var(--line);padding:var
 
 </style>
 </head>
+<style>
+/* CONTACT — status badge + spinning-ring social cards (injected) */
+.contact-status-badge{
+  display:inline-flex;align-items:center;gap:var(--s2);
+  font-size:.78rem;font-weight:500;letter-spacing:.08em;
+  color:var(--teal);border:1px solid rgba(45,212,191,.28);
+  background:rgba(45,212,191,.07);padding:8px 16px;
+  border-radius:var(--r-xl);margin-bottom:var(--s2);
+}
+.contact-status-dot{width:6px;height:6px;background:var(--teal);border-radius:50%;flex-shrink:0;animation:pulseTeal 2s ease infinite}
+@keyframes pulseTeal{0%,100%{box-shadow:0 0 0 0 rgba(45,212,191,.6)}50%{box-shadow:0 0 0 6px rgba(45,212,191,0)}}
+
+.contact-icon-circle{
+  width:40px;height:40px;border-radius:12px;flex-shrink:0;
+  background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.22);
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+}
+
+/* social cards: even 2-up grid + spinning ring on hover */
+.social-card{position:relative;overflow:hidden}
+.social-card::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;
+  background:conic-gradient(from 0deg,var(--violet-2),var(--blue),var(--teal),var(--violet-2));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .3s;animation:spinGlow 6s linear infinite;pointer-events:none;
+}
+.social-card:hover::before{opacity:.85}
+
+@media (prefers-reduced-motion: reduce){
+  .contact-status-dot,.social-card::before{animation:none}
+}
+</style>
 <body>
 
 <div id="c-dot"></div>
@@ -507,7 +551,7 @@ footer{position:relative;z-index:10;border-top:1px solid var(--line);padding:var
       <span class="typed-text" id="typed"></span><span class="typed-cursor"></span>
     </div>
     <p class="hero-bio">
-      Final-year CS undergrad at MIT Academy of Engineering, Pune &amp; AIML Intern at Expleo Group. I build intelligent systems — LLM pipelines, RAG architectures, deep learning models — and turn complex data into real-world solutions. IEEE Published Author.
+      Computer Science Graduate from MIT Academy of Engineering, Pune &amp; AI/ML Intern at Expleo Group. I build intelligent systems — from LLM pipelines and RAG architectures to deep learning models — transforming complex data into practical, real-world solutions. IEEE Published Author.
     </p>
     <div class="hero-actions">
       <a href="#projects" class="btn btn-fill">View My Work &nbsp;↓</a>
@@ -534,9 +578,9 @@ footer{position:relative;z-index:10;border-top:1px solid var(--line);padding:var
   </div>
   <div class="about-grid">
     <div class="about-text reveal reveal-delay-2">
-      <p>I'm Om Bhutkar, an AI/ML engineer and final-year Computer Engineering student at MIT Academy of Engineering, Alandi, Pune. My work sits at the intersection of research and engineering — taking cutting-edge AI concepts and deploying them as robust, production-ready systems.</p>
-      <p>Currently interning at <strong style="color:var(--text)">Expleo Group</strong> in Hinjewadi, I'm building intelligent automation for automotive manufacturing — PFMEA risk prediction, root cause analysis systems, and AI-powered documentation platforms using LangChain, RAG, and LLMs.</p>
-      <p>I recently had my research on AI-powered resume analysis published in <strong style="color:var(--text)">IEEE Xplore</strong> — a milestone that reflects my commitment to both applied engineering and academic contribution.</p>
+      <p>I'm Om Bhutkar, an AI/ML Engineer and Computer Engineering graduate from MIT Academy of Engineering, Alandi, Pune. My work sits at the intersection of research and engineering — turning advanced AI concepts into practical, scalable, and production-ready systems.</p>
+      <p>I have experience building intelligent AI solutions across LLMs, RAG architectures, deep learning, and AI-powered automation. During my internship at <strong style="color:var(--text)">Expleo Group</strong>, I worked on intelligent automation for automotive manufacturing, including PFMEA risk prediction, root cause analysis systems, and AI-powered documentation platforms using LangChain, RAG, and LLMs.</p>
+      <p>My research on AI-powered resume analysis has also been published in <strong style="color:var(--text)">IEEE Xplore</strong>, reflecting my interest in combining academic research with real-world AI engineering. I'm passionate about building intelligent systems that solve meaningful problems and continuously exploring the evolving landscape of AI and machine learning.</p>
     </div>
     <div class="about-stats reveal reveal-delay-3">
       <div class="stat-box">
@@ -570,7 +614,7 @@ footer{position:relative;z-index:10;border-top:1px solid var(--line);padding:var
     <div class="edu-item edu-item-left reveal reveal-delay-1">
       <div class="edu-card">
         <div class="edu-grade">10th</div>
-        <div class="edu-degree">MSBSHSE</div>
+        <div class="edu-degree">SSC</div>
         <div class="edu-inst">T.L Joshi Vidyalaya Wai</div>
         <div class="edu-score">Percentage: <strong style="color:var(--text)">91 / 100</strong></div>
       </div>
@@ -586,7 +630,7 @@ footer{position:relative;z-index:10;border-top:1px solid var(--line);padding:var
       </div>
       <div class="edu-card">
         <div class="edu-grade">12th</div>
-        <div class="edu-degree">MSBSHSE</div>
+        <div class="edu-degree">HSC</div>
         <div class="edu-inst">Disha Academy, Wai</div>
         <div class="edu-score">Percentage: <strong style="color:var(--text)">82.67 / 100</strong></div>
       </div>
@@ -596,7 +640,7 @@ footer{position:relative;z-index:10;border-top:1px solid var(--line);padding:var
         <div class="edu-grade">B.Tech</div>
         <div class="edu-degree">Computer Engineering</div>
         <div class="edu-inst">MIT Academy of Engineering, Pune</div>
-        <div class="edu-score">CGPA: <strong style="color:var(--text)">8.41 / 10</strong></div>
+        <div class="edu-score">CGPA: <strong style="color:var(--text)">8.57 / 10</strong></div>
       </div>
       <div class="edu-center">
         <div class="edu-node">🎓</div>
@@ -604,57 +648,174 @@ footer{position:relative;z-index:10;border-top:1px solid var(--line);padding:var
       </div>
     </div>
   </div>
-</section>
-
 <!-- SKILLS -->
+<!-- Replaced with Logo Wall theme provided by user -->
+<style>
+/* SKILLS — Logo Wall theme */
+
+/* shared icon element (used in wall + cards) */
+.tech-ico{width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.tech-ico img{width:100%;height:100%;object-fit:contain;display:block}
+.tech-ico .tech-ico-fallback{display:none;font-size:1rem;line-height:1}
+.tech-ico.emoji-only .tech-ico-fallback{display:inline-flex}
+
+/* multi-row moving logo wall */
+.logo-wall{display:flex;flex-direction:column;gap:var(--s3);margin-bottom:var(--s7)}
+.logo-row-wrap{
+  overflow:hidden;position:relative;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.logo-row-track{display:flex;gap:calc(var(--s3) + 6px);width:max-content;animation:wallScroll 30s linear infinite}
+.logo-row-wrap.rev .logo-row-track{animation-direction:reverse}
+.logo-row-wrap[data-speed="slow"] .logo-row-track{animation-duration:40s}
+.logo-row-wrap[data-speed="fast"] .logo-row-track{animation-duration:24s}
+.logo-row-wrap:hover .logo-row-track{animation-play-state:paused}
+@keyframes wallScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.wall-chip{
+  display:flex;align-items:center;gap:12px;padding:12px 20px;
+  border:1px solid var(--line-2);border-radius:calc(var(--r-xl) + 2px);
+  background:rgba(19,23,64,.62);backdrop-filter:blur(8px);
+  font-size:1rem;color:var(--text-2);white-space:nowrap;flex:0 0 auto;
+  transition:border-color .2s,color .2s,transform .15s;
+}
+.wall-chip:hover{border-color:rgba(167,139,250,.45);color:var(--text);transform:translateY(-2px)}
+.wall-chip .tech-ico{width:22px;height:22px}
+.wall-chip .tech-ico .tech-ico-fallback{font-size:1.15rem}
+
+/* category cards (float + spin ring, same as before) */
+.orbit-skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s5)}
+.orbit-card{position:relative;border-radius:var(--r-lg);animation:floatCard 6s ease-in-out infinite;transition:transform .35s}
+.orbit-card:nth-child(2){animation-delay:.3s}
+.orbit-card:nth-child(3){animation-delay:.6s}
+.orbit-card:nth-child(4){animation-delay:.9s}
+.orbit-card:hover{transform:translateY(-8px)}
+@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.orbit-card::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;
+  background:conic-gradient(from 0deg,var(--violet-2),var(--blue),var(--teal),var(--violet-2));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  animation:spinGlow 7s linear infinite;opacity:.5;transition:opacity .35s;
+}
+.orbit-card:hover::before{opacity:1}
+.orbit-card-inner{position:relative;background:var(--ink-2);border-radius:var(--r-lg);padding:var(--s5);height:100%}
+.orbit-icon-wrap{
+  width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  background:rgba(167,139,250,.08);border:1px solid rgba(167,139,250,.2);
+  font-size:1.5rem;margin-bottom:var(--s4);animation:iconBob 3.2s ease-in-out infinite;
+}
+@keyframes iconBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-5deg)}}
+.orbit-cat-title{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--violet);margin-bottom:var(--s4)}
+
+/* logo+name chips replacing the old progress bars inside each card */
+.tech-chip-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tech-chip{
+  display:flex;align-items:center;gap:10px;padding:11px 14px;
+  border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.02);
+  font-size:.88rem;color:var(--text-2);transition:border-color .2s,transform .2s,background .2s;
+}
+.tech-chip:hover{border-color:rgba(167,139,250,.35);transform:translateY(-2px);background:rgba(167,139,250,.05);color:var(--text)}
+.tech-chip .tech-ico{width:20px;height:20px}
+
+@media(max-width:1024px){.orbit-skills-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.tech-chip-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.orbit-skills-grid{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion: reduce){
+  .logo-row-track,.orbit-card,.orbit-icon-wrap,.orbit-card::before{animation:none}
+}
+</style>
+
+<!-- ============ SKILLS — Logo Wall section (replaces old) ============ -->
 <section id="skills">
   <div class="reveal"><span class="sec-label">03 — Skills</span></div>
   <div class="reveal reveal-delay-1">
     <h2 class="sec-title">Tech I <em>Work With</em></h2>
     <div class="sec-rule"></div>
   </div>
-  <div class="skills-layout" id="skills-grid">
-    <div class="skill-cat reveal reveal-delay-1">
-      <div class="skill-cat-icon">🐍</div>
-      <div class="skill-cat-title">Languages</div>
-      <div class="skill-item"><div class="skill-item-top"><span>Python</span><span class="skill-item-pct">95%</span></div><div class="skill-track"><div class="skill-fill" data-w="95"></div></div></div>
-      <div class="skill-item"><div class="skill-item-top"><span>SQL</span><span class="skill-item-pct">82%</span></div><div class="skill-track"><div class="skill-fill" data-w="82"></div></div></div>
-      <div class="skill-item"><div class="skill-item-top"><span>JavaScript</span><span class="skill-item-pct">74%</span></div><div class="skill-track"><div class="skill-fill" data-w="74"></div></div></div>
-      <div class="skill-item"><div class="skill-item-top"><span>HTML</span><span class="skill-item-pct">86%</span></div><div class="skill-track"><div class="skill-fill" data-w="86"></div></div></div>
-      <div class="skill-item"><div class="skill-item-top"><span>CSS</span><span class="skill-item-pct">84%</span></div><div class="skill-track"><div class="skill-fill" data-w="84"></div></div></div>
-      <div class="skill-item"><div class="skill-item-top"><span>C / C++</span><span class="skill-item-pct">70%</span></div><div class="skill-track"><div class="skill-fill" data-w="70"></div></div></div>
+
+  <!-- 3-row moving logo wall -->
+  <div class="logo-wall reveal reveal-delay-1">
+
+    <!-- ROW 1 — drifts left -->
+    <div class="logo-row-wrap" data-speed="normal">
+      <div class="logo-row-track">
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/python" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">🐍</i></span>Python</div>
+        <div class="wall-chip"><span class="tech-ico emoji-only"><i class="tech-ico-fallback">🗄️</i></span>SQL</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/javascript" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">🟨</i></span>JavaScript</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/html5" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">🧡</i></span>HTML</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/css3" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">🎨</i></span>CSS</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/cplusplus" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">➕</i></span>C / C++</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/docker" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">🐳</i></span>Docker</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/mysql" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">🗃️</i></span>MySQL</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/git" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">🌿</i></span>Git</div>
+        <!-- duplicate for seamless loop -->
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/python" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">🐍</i></span>Python</div>
+        <div class="wall-chip"><span class="tech-ico emoji-only"><i class="tech-ico-fallback">🗄️</i></span>SQL</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/javascript" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">🟨</i></span>JavaScript</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/html5" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">🧡</i></span>HTML</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/css3" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">🎨</i></span>CSS</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/cplusplus" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">➕</i></span>C / C++</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/docker" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">🐳</i></span>Docker</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/mysql" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">🗃️</i></span>MySQL</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/git" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">🌿</i></span>Git</div>
+      </div>
     </div>
-    <div class="skill-cat reveal reveal-delay-2">
-      <div class="skill-cat-icon">🧠</div>
-      <div class="skill-cat-title">AI / ML</div>
-      <div class="skill-item"><div class="skill-item-top"><span>Machine Learning</span><span class="skill-item-pct">92%</span></div><div class="skill-track"><div class="skill-fill" data-w="92"></div></div></div>
-      <div class="skill-item"><div class="skill-item-top"><span>Deep Learning</span><span class="skill-item-pct">87%</span></div><div class="skill-track"><div class="skill-fill" data-w="87"></div></div></div>
-      <div class="skill-item"><div class="skill-item-top"><span>NLP</span><span class="skill-item-pct">85%</span></div><div class="skill-track"><div class="skill-fill" data-w="85"></div></div></div>
-      <div class="skill-item"><div class="skill-item-top"><span>Generative AI / LLMs</span><span class="skill-item-pct">82%</span></div><div class="skill-track"><div class="skill-fill" data-w="82"></div></div></div>
-      <div class="skill-item"><div class="skill-item-top"><span>Feature Engineering</span><span class="skill-item-pct">84%</span></div><div class="skill-track"><div class="skill-fill" data-w="84"></div></div></div>
-      <div class="skill-item"><div class="skill-item-top"><span>Vector Search / Embeddings</span><span class="skill-item-pct">80%</span></div><div class="skill-track"><div class="skill-fill" data-w="80"></div></div></div>
+
+    <!-- ROW 2 — drifts right -->
+    <div class="logo-row-wrap rev" data-speed="slow">
+      <div class="logo-row-track">
+        <div class="wall-chip"><span class="tech-ico emoji-only"><i class="tech-ico-fallback">🤖</i></span>Machine Learning</div>
+        <div class="wall-chip"><span class="tech-ico emoji-only"><i class="tech-ico-fallback">🕸️</i></span>Deep Learning</div>
+        <div class="wall-chip"><span class="tech-ico emoji-only"><i class="tech-ico-fallback">💬</i></span>NLP</div>
+        <div class="wall-chip"><span class="tech-ico emoji-only"><i class="tech-ico-fallback">✨</i></span>Generative AI / LLMs</div>
+        <div class="wall-chip"><span class="tech-ico emoji-only"><i class="tech-ico-fallback">🧩</i></span>Feature Engineering</div>
+        <div class="wall-chip"><span class="tech-ico emoji-only"><i class="tech-ico-fallback">🧭</i></span>Vector Search / Embeddings</div>
+        <div class="wall-chip"><span class="tech-ico emoji-only"><i class="tech-ico-fallback">⚙️</i></span>MLOps</div>
+        <div class="wall-chip"><span class="tech-ico emoji-only"><i class="tech-ico-fallback">🌐</i></span>REST APIs</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/github/ffffff" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">🐙</i></span>GitHub</div>
+        <!-- duplicate for seamless loop -->
+        <div class="wall-chip"><span class="tech-ico emoji-only"><i class="tech-ico-fallback">🤖</i></span>Machine Learning</div>
+        <div class="wall-chip"><span class="tech-ico emoji-only"><i class="tech-ico-fallback">🕸️</i></span>Deep Learning</div>
+        <div class="wall-chip"><span class="tech-ico emoji-only"><i class="tech-ico-fallback">💬</i></span>NLP</div>
+        <div class="wall-chip"><span class="tech-ico emoji-only"><i class="tech-ico-fallback">✨</i></span>Generative AI / LLMs</div>
+        <div class="wall-chip"><span class="tech-ico emoji-only"><i class="tech-ico-fallback">🧩</i></span>Feature Engineering</div>
+        <div class="wall-chip"><span class="tech-ico emoji-only"><i class="tech-ico-fallback">🧭</i></span>Vector Search / Embeddings</div>
+        <div class="wall-chip"><span class="tech-ico emoji-only"><i class="tech-ico-fallback">⚙️</i></span>MLOps</div>
+        <div class="wall-chip"><span class="tech-ico emoji-only"><i class="tech-ico-fallback">🌐</i></span>REST APIs</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/github/ffffff" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">🐙</i></span>GitHub</div>
+      </div>
     </div>
-    <div class="skill-cat reveal reveal-delay-3">
-      <div class="skill-cat-icon">🔗</div>
-      <div class="skill-cat-title">Frameworks</div>
-      <div class="skill-item"><div class="skill-item-top"><span>LangChain / RAG</span><span class="skill-item-pct">80%</span></div><div class="skill-track"><div class="skill-fill" data-w="80"></div></div></div>
-      <div class="skill-item"><div class="skill-item-top"><span>PyTorch</span><span class="skill-item-pct">82%</span></div><div class="skill-track"><div class="skill-fill" data-w="82"></div></div></div>
-      <div class="skill-item"><div class="skill-item-top"><span>TensorFlow</span><span class="skill-item-pct">84%</span></div><div class="skill-track"><div class="skill-fill" data-w="84"></div></div></div>
-      <div class="skill-item"><div class="skill-item-top"><span>Scikit-learn</span><span class="skill-item-pct">88%</span></div><div class="skill-track"><div class="skill-fill" data-w="88"></div></div></div>
-      <div class="skill-item"><div class="skill-item-top"><span>FastAPI</span><span class="skill-item-pct">81%</span></div><div class="skill-track"><div class="skill-fill" data-w="81"></div></div></div>
-      <div class="skill-item"><div class="skill-item-top"><span>Flask / Streamlit</span><span class="skill-item-pct">88%</span></div><div class="skill-track"><div class="skill-fill" data-w="88"></div></div></div>
-    </div>
-    <div class="skill-cat reveal reveal-delay-4">
-      <div class="skill-cat-icon">⚙️</div>
-      <div class="skill-cat-title">Tools & Ops</div>
-      <div class="skill-item"><div class="skill-item-top"><span>Docker</span><span class="skill-item-pct">74%</span></div><div class="skill-track"><div class="skill-fill" data-w="74"></div></div></div>
-      <div class="skill-item"><div class="skill-item-top"><span>MLOps</span><span class="skill-item-pct">76%</span></div><div class="skill-track"><div class="skill-fill" data-w="76"></div></div></div>
-      <div class="skill-item"><div class="skill-item-top"><span>MLflow</span><span class="skill-item-pct">75%</span></div><div class="skill-track"><div class="skill-fill" data-w="75"></div></div></div>
-      <div class="skill-item"><div class="skill-item-top"><span>Git / GitHub</span><span class="skill-item-pct">86%</span></div><div class="skill-track"><div class="skill-fill" data-w="86"></div></div></div>
-      <div class="skill-item"><div class="skill-item-top"><span>MySQL</span><span class="skill-item-pct">80%</span></div><div class="skill-track"><div class="skill-fill" data-w="80"></div></div></div>
-      <div class="skill-item"><div class="skill-item-top"><span>REST APIs</span><span class="skill-item-pct">82%</span></div><div class="skill-track"><div class="skill-fill" data-w="82"></div></div></div>
+
+    <!-- ROW 3 — drifts left, faster -->
+    <div class="logo-row-wrap" data-speed="fast">
+      <div class="logo-row-track">
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/langchain" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">🔗</i></span>LangChain</div>
+        <div class="wall-chip"><span class="tech-ico emoji-only"><i class="tech-ico-fallback">📚</i></span>RAG</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/pytorch" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">🔥</i></span>PyTorch</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/tensorflow" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">📊</i></span>TensorFlow</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/scikitlearn" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">🔬</i></span>Scikit-learn</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/fastapi" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">⚡</i></span>FastAPI</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/flask/ffffff" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">🧪</i></span>Flask</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/streamlit" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">📟</i></span>Streamlit</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/mlflow" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">📈</i></span>MLflow</div>
+        <!-- duplicate for seamless loop -->
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/langchain" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">🔗</i></span>LangChain</div>
+        <div class="wall-chip"><span class="tech-ico emoji-only"><i class="tech-ico-fallback">📚</i></span>RAG</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/pytorch" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">🔥</i></span>PyTorch</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/tensorflow" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">📊</i></span>TensorFlow</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/scikitlearn" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">🔬</i></span>Scikit-learn</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/fastapi" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">⚡</i></span>FastAPI</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/flask/ffffff" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">🧪</i></span>Flask</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/streamlit" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">📟</i></span>Streamlit</div>
+        <div class="wall-chip"><span class="tech-ico"><img src="https://cdn.simpleicons.org/mlflow" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'"><i class="tech-ico-fallback">📈</i></span>MLflow</div>
+      </div>
     </div>
   </div>
+
+  <!-- Skill cards removed per user request -->
 </section>
 
 <!-- PROJECTS -->
@@ -757,10 +918,15 @@ footer{position:relative;z-index:10;border-top:1px solid var(--line);padding:var
           Published research on an AI-based resume analysis system leveraging NLP for automated parsing, scoring, and recommendation. The system enhances recruitment efficiency by providing data-driven insights for recruiters and actionable feedback for job applicants.
         </p>
       </div>
-      <a href="https://ieeexplore.ieee.org/document/11440494" target="_blank" class="pub-cta">
-        View on IEEE Xplore
-        <span class="pub-cta-icon">→</span>
-      </a>
+      <div class="pub-cta-row">
+        <a href="https://ieeexplore.ieee.org/document/11440494" target="_blank" class="pub-cta">
+          View on IEEE Xplore
+          <span class="pub-cta-icon">→</span>
+        </a>
+        <a href="https://ieeexplore.ieee.org/author/225960397544670" target="_blank" rel="noopener noreferrer" class="pub-cta-secondary" aria-label="Open IEEE Author profile">
+          IEEE Author · Om Bhutkar
+        </a>
+      </div>
     </div>
     <div class="pub-right">
       <div class="pub-stat-row">
@@ -833,10 +999,15 @@ footer{position:relative;z-index:10;border-top:1px solid var(--line);padding:var
           Innovative multi-model generative AI framework designed for dynamic synthesis of educational resources. Leverages Transformers, GANs, VAEs, and Diffusion Models to automatically generate personalized learning materials including summaries, notes, MCQs, and STEM visuals—enabling adaptive and accessible learning systems.
         </p>
       </div>
-      <a href="https://ieeexplore.ieee.org/document/11507192" target="_blank" class="pub-cta">
-        Access Paper
-        <span class="pub-cta-icon">→</span>
-      </a>
+      <div class="pub-cta-row">
+        <a href="https://ieeexplore.ieee.org/document/11507192" target="_blank" class="pub-cta">
+          Access Paper
+          <span class="pub-cta-icon">→</span>
+        </a>
+        <a href="https://ieeexplore.ieee.org/author/225960397544670" target="_blank" rel="noopener noreferrer" class="pub-cta-secondary" aria-label="Open IEEE Author profile">
+          IEEE Author · Om Bhutkar
+        </a>
+      </div>
     </div>
     <div class="pub-right">
       <div class="pub-stat-row">
@@ -897,7 +1068,7 @@ footer{position:relative;z-index:10;border-top:1px solid var(--line);padding:var
     <div class="exp-entry reveal reveal-delay-1">
       <div class="exp-dot-wrap"><div class="exp-dot"></div></div>
       <div class="exp-content">
-        <div class="exp-period">Jan 2026 — Present</div>
+        <div class="exp-period">Jan 2026 — July 2026</div>
         <div class="exp-role">AIML Intern</div>
         <div class="exp-org"><strong>Expleo Group</strong> · IT Product &amp; Services · Hinjewadi, Pune (On-site)</div>
         <ul class="exp-bullets">
@@ -1038,10 +1209,14 @@ footer{position:relative;z-index:10;border-top:1px solid var(--line);padding:var
         <button type="submit" class="btn btn-fill contact-submit">Send Message</button>
         <p class="contact-form-note">Messages from this form are sent to ombhutkar11@gmail.com.</p>
       </form>
+
+      <span class="contact-status-badge"><span class="contact-status-dot"></span>Available for full-time roles &amp; internships</span>
+
       <a href="mailto:ombhutkar11@gmail.com" class="contact-row">
-        <span class="contact-row-icon">✉️</span>
+        <span class="contact-icon-circle">✉️</span>
         <div><span class="contact-row-label">Email</span><span class="contact-row-value">ombhutkar11@gmail.com</span></div>
       </a>
+
       <div class="social-grid">
         <a href="https://www.linkedin.com/in/om-bhutkar-02b40425b" target="_blank" rel="noopener noreferrer" class="social-card social-card-linkedin" aria-label="Open LinkedIn profile">
           <span class="social-card-main">
@@ -1080,10 +1255,6 @@ footer{position:relative;z-index:10;border-top:1px solid var(--line);padding:var
           </span>
         </a>
       </div>
-      <a href="https://ieeexplore.ieee.org/document/11440494" target="_blank" class="contact-row">
-        <span class="contact-row-icon">📑</span>
-        <div><span class="contact-row-label">IEEE Publication</span><span class="contact-row-value">ResuMate AI · IEEE Xplore</span></div>
-      </a>
     </div>
   </div>
 </section>

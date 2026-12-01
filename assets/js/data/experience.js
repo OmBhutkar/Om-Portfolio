@@ -12,7 +12,8 @@ PORTFOLIO.experience = [
     period: "Sep 2026 — Present",
     current: true,
     points: [
-      "Building <strong>generative AI</strong> applications using large language models (LLMs), retrieval-augmented generation (RAG) and FastAPI",
+      "Building <strong>generative AI</strong> applications using large language models (LLMs), retrieval-augmented generation (RAG) and FastAPI, from data preparation through to production-ready APIs",
+      "Designing retrieval pipelines with embeddings and vector search, and improving answer quality through prompt engineering and grounding responses in source data",
       "Working on <strong>agentic AI</strong> workflows that plan tasks, use tools and keep context across multiple steps",
       "Evaluating and comparing AI models on accuracy, speed and cost to choose the right fit for each use case"
     ],

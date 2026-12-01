@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070d1c"/><stop offset="1" stop-color="#0e1a36"/></linearGradient>
+    <radialGradient id="g1" cx=".8" cy=".45" r=".55"><stop offset="0" stop-color="#3b82f6" stop-opacity=".45"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx=".1" cy=".9" r=".5"><stop offset="0" stop-color="#22d3ee" stop-opacity=".18"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
+    <linearGradient id="head" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <rect width="800" height="450" fill="url(#g1)"/>
+  <rect width="800" height="450" fill="url(#g2)"/>
+
+  <!-- fishbone spine -->
+  <line x1="90" y1="225" x2="592" y2="225" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
+  <path d="M578 211l18 14-18 14" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- bones -->
+  <g stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round">
+    <line x1="210" y1="225" x2="150" y2="105"/><line x1="470" y1="225" x2="410" y2="105"/>
+    <line x1="210" y1="225" x2="150" y2="345"/><line x1="340" y1="225" x2="280" y2="345"/><line x1="470" y1="225" x2="410" y2="345"/>
+    <line x1="180" y1="165" x2="120" y2="165"/><line x1="440" y1="165" x2="380" y2="165"/>
+    <line x1="180" y1="285" x2="120" y2="285"/><line x1="310" y1="285" x2="250" y2="285"/><line x1="440" y1="285" x2="380" y2="285"/>
+  </g>
+  <!-- highlighted (predicted) cause -->
+  <g stroke="#60a5fa" stroke-width="4" stroke-linecap="round">
+    <line x1="340" y1="225" x2="280" y2="105"/><line x1="310" y1="165" x2="250" y2="165"/>
+  </g>
+
+  <!-- cause nodes -->
+  <g fill="#fff" fill-opacity=".85"><circle cx="150" cy="105" r="9"/><circle cx="410" cy="105" r="9"/><circle cx="150" cy="345" r="9"/><circle cx="280" cy="345" r="9"/><circle cx="410" cy="345" r="9"/></g>
+  <circle cx="280" cy="105" r="22" fill="#60a5fa" fill-opacity=".25"/>
+  <circle cx="280" cy="105" r="11" fill="#60a5fa"/>
+  <g fill="#fff" fill-opacity=".12"><rect x="104" y="64" width="92" height="20" rx="10"/><rect x="364" y="64" width="92" height="20" rx="10"/><rect x="104" y="366" width="92" height="20" rx="10"/><rect x="234" y="366" width="92" height="20" rx="10"/><rect x="364" y="366" width="92" height="20" rx="10"/></g>
+  <rect x="226" y="58" width="108" height="24" rx="12" fill="#60a5fa" fill-opacity=".2" stroke="#60a5fa"/>
+  <text x="280" y="75" font-family="Consolas, monospace" font-size="12" fill="#bfdbfe" text-anchor="middle">likely cause</text>
+
+  <!-- head: failure -->
+  <rect x="604" y="180" width="130" height="90" rx="16" fill="url(#head)"/>
+  <path d="M669 202l15 27h-30z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+  <line x1="669" y1="212" x2="669" y2="220" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <text x="669" y="254" font-family="Consolas, monospace" font-size="13" letter-spacing="2" fill="#fff" text-anchor="middle">FAILURE</text>
+</svg>

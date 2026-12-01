@@ -1,0 +1,206 @@
+/* ==========================================================================
+   PROJECTS — add a new project by copying one { ... } block below,
+   pasting it at the TOP of the list (newest first) and editing it.
+
+   Fields:
+     id          – unique short name, no spaces (e.g. "my-chatbot")
+     title       – project name
+     org         – optional company name, shown as a badge (company projects)
+     summary     – 1–2 lines shown on the card
+     description – longer text shown in the pop-up (optional)
+     highlights  – bullet points shown in the pop-up (optional)
+     category    – one or more ids from PORTFOLIO.projectCategories below
+     tech        – list of technologies (first 4 show on the card)
+     emoji       – big icon on the card when there is no image
+     image       – optional screenshot, e.g. "assets/images/projects/raga.png"
+     accent      – colour of the card glow (any CSS colour)
+     period      – date text, e.g. "Jan – Apr 2025"
+     status      – small badge, e.g. "Completed", "In progress" (optional)
+     featured    – true shows a "Featured" badge
+     links       – any of: live, github, paper, video (leave out if none)
+     hidden      – true hides the project from the site but keeps it here
+                   (delete the line, or set false, to show it again)
+   ========================================================================== */
+window.PORTFOLIO = window.PORTFOLIO || {};
+
+// Filter buttons. Only categories that have at least one project are shown.
+PORTFOLIO.projectCategories = [
+  { id: "work",  label: "Company" },
+  { id: "genai", label: "GenAI & LLMs" },
+  { id: "ml",    label: "Machine Learning" },
+  { id: "dl",    label: "Deep Learning" },
+  { id: "nlp",   label: "NLP" },
+  { id: "cv",    label: "Computer Vision" },
+  { id: "data",  label: "Data" }
+];
+
+PORTFOLIO.projects = [
+  /* ---------------- Company projects ---------------- */
+  {
+    id: "pfmea-risk-prediction",
+    title: "PFMEA Automation & Risk Prediction",
+    org: "Expleo Group",
+    summary: "Intelligent PFMEA automation and AI-based risk prediction system for automotive manufacturing.",
+    description: "An intelligent PFMEA (Process Failure Mode and Effects Analysis) automation and AI-based risk prediction system for automotive manufacturing, built with Python, Streamlit and the Groq API.",
+    highlights: [
+      "Automates PFMEA analysis for automotive manufacturing",
+      "AI-based risk prediction",
+      "Interactive app built with Streamlit",
+      "LLM inference through the Groq API"
+    ],
+    category: ["work", "genai", "ml"],
+    tech: ["Python", "Streamlit", "Groq API", "LLMs", "Generative AI"],
+    emoji: "🏭",
+    image: "assets/images/projects/pfmea-risk.svg",
+    accent: "#f97316",
+    period: "Jan – Jul 2026",
+    status: "Completed",
+    links: {}
+  },
+  {
+    id: "predictive-rca",
+    title: "Predictive Root Cause Analysis (RCA)",
+    org: "Expleo Group",
+    summary: "Predictive RCA system for manufacturing that uses machine learning and NLP to classify failure patterns.",
+    description: "A predictive Root Cause Analysis (RCA) system for manufacturing that uses machine learning and NLP to classify failure patterns.",
+    highlights: [
+      "Predictive root cause analysis for manufacturing",
+      "Machine learning + NLP to classify failure patterns"
+    ],
+    category: ["work", "ml", "nlp"],
+    tech: ["Python", "Machine Learning", "NLP"],
+    emoji: "🔍",
+    image: "assets/images/projects/predictive-rca.svg",
+    accent: "#3b82f6",
+    period: "Jan – Jul 2026",
+    status: "Completed",
+    links: {}
+  },
+  {
+    id: "genai-tech-docs",
+    title: "GenAI Technical Documentation Platform",
+    org: "Expleo Group",
+    summary: "Generative AI-powered platform that automates technical documentation using LangChain and RAG.",
+    description: "A Generative AI-powered technical documentation automation platform engineered with LangChain and RAG.",
+    highlights: [
+      "Automates technical documentation with Generative AI",
+      "Retrieval-Augmented Generation (RAG) pipeline",
+      "Built with LangChain"
+    ],
+    category: ["work", "genai"],
+    tech: ["Generative AI", "LLMs", "LangChain", "RAG"],
+    emoji: "📝",
+    image: "assets/images/projects/genai-docs.svg",
+    accent: "#8b5cf6",
+    period: "Jan – Jul 2026",
+    status: "Completed",
+    links: {}
+  },
+  {
+    id: "mtm-analysis",
+    title: "MTM Analysis Platform",
+    org: "Expleo Group",
+    summary: "Methods-Time Measurement platform for motion detection and task-time analysis using OpenCV.",
+    description: "An MTM (Methods-Time Measurement) analysis platform for motion detection and task-time analysis, built with OpenCV.",
+    highlights: [
+      "Motion detection with OpenCV",
+      "Task-time analysis using Methods-Time Measurement (MTM)"
+    ],
+    category: ["work", "cv"],
+    tech: ["Python", "OpenCV", "Computer Vision"],
+    emoji: "⏱️",
+    image: "assets/images/projects/mtm-analysis.svg",
+    accent: "#2dd4bf",
+    period: "Jan – Jul 2026",
+    status: "Completed",
+    links: {}
+  },
+
+  /* ---------------- Personal & academic projects ---------------- */
+  {
+    id: "market-sentiment",
+    title: "Market Sentiment Analyzer",
+    summary: "Fetches real-time news via News API, scores sentiment and overlays it against asset price movements on interactive dashboards.",
+    description: "Fetches and processes real-time news data via News API and visualises sentiment-score trends on interactive dashboards, overlaying sentiment with asset price movements.",
+    highlights: [
+      "Real-time news data fetched and processed via News API",
+      "Sentiment scoring on news headlines",
+      "Sentiment trends overlaid on asset price movements",
+      "Interactive dashboards with date-range and asset filters"
+    ],
+    category: ["nlp", "data"],
+    tech: ["Python", "News API", "Sentiment Analysis", "Time Series", "Dashboarding"],
+    emoji: "📈",
+    image: "assets/images/projects/market-sentiment.svg",
+    accent: "#3b82f6",
+    period: "May – Jun 2025",
+    status: "Completed",
+    links: {
+      github: "https://github.com/OmBhutkar"
+    }
+  },
+  {
+    id: "resumate-ai",
+    title: "ResuMate AI — Resume Analyzer",
+    summary: "AI resume analyzer that generates ATS compatibility scores across 10+ resume sections with ML-driven skill recommendations. IEEE published.",
+    description: "An AI resume analyzer that uses TF-IDF, Naive Bayes and K-Means clustering to generate ATS compatibility scores, with dynamic scoring across 10+ resume sections and personalised, ML-driven skill recommendations. The research behind it is published in IEEE Xplore.",
+    highlights: [
+      "ATS compatibility scores using TF-IDF, Naive Bayes and K-Means",
+      "Dynamic scoring across 10+ resume sections",
+      "Personalised, ML-driven skill recommendations",
+      "Admin analytics dashboard with K-Means clustering and Plotly",
+      "Published as peer-reviewed research in IEEE Xplore"
+    ],
+    category: ["ml", "nlp"],
+    tech: ["Python", "NLP", "Streamlit", "TF-IDF", "Naive Bayes", "K-Means", "Plotly"],
+    emoji: "📄",
+    image: "assets/images/projects/resumate-ai.svg",
+    accent: "#8b5cf6",
+    period: "Jun 2024 – Jun 2025",
+    status: "Live",
+    featured: true,
+    links: {
+      live: "https://resumate-ai.streamlit.app",
+      paper: "https://ieeexplore.ieee.org/document/11440494"
+    }
+  },
+  {
+    id: "raga-prediction",
+    title: "Automated Analysis of Indian Traditional Music (Ragas)",
+    summary: "Flask-based raga classification system using CNN and LSTM to identify Indian classical music ragas from audio.",
+    description: "A Flask-based raga classification system that uses CNN and LSTM models to identify Indian classical music ragas from audio, with real-time detection via spectrogram analysis and automated PDF reports.",
+    highlights: [
+      "CNN + LSTM models to identify ragas from audio",
+      "Real-time raga detection via spectrogram analysis",
+      "Confidence-weighted predictions",
+      "Automated PDF reports with musical insights and pitch-contour visualisation"
+    ],
+    category: ["dl", "ml"],
+    tech: ["Python", "Flask", "CNN", "LSTM", "TensorFlow", "Librosa"],
+    emoji: "🎵",
+    image: "assets/images/projects/raga-analysis.svg",
+    accent: "#2dd4bf",
+    period: "Jan – Apr 2025",
+    status: "Completed",
+    links: {}
+  },
+  {
+    id: "law-chatbot",
+    title: "Law ChatBot",
+    summary: "AI chatbot that interprets legal questions with NLP and retrieves the relevant IPC sections for quick, reliable guidance.",
+    description: "An AI chatbot for IPC (Indian Penal Code) section assistance. It uses NLP and keyword extraction to interpret user queries, retrieves relevant IPC sections based on query context and integrates dictionary APIs for accurate legal terminology.",
+    highlights: [
+      "NLP and keyword extraction to interpret user queries",
+      "Retrieves relevant IPC sections based on query context",
+      "Dictionary API integration for accurate legal terminology"
+    ],
+    category: ["nlp"],
+    tech: ["Python", "NLP", "Keyword Extraction", "Intent Classification", "Dictionary APIs"],
+    emoji: "⚖️",
+    image: "assets/images/projects/law-chatbot.svg",
+    accent: "#f59e0b",
+    period: "Personal project",
+    status: "Completed",
+    links: {}
+  }
+];

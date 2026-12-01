@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d0a1e"/><stop offset="1" stop-color="#191338"/></linearGradient>
+    <radialGradient id="g1" cx=".72" cy=".4" r=".5"><stop offset="0" stop-color="#8b5cf6" stop-opacity=".45"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx=".15" cy=".1" r=".5"><stop offset="0" stop-color="#3b82f6" stop-opacity=".22"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <rect width="800" height="450" fill="url(#g1)"/>
+  <rect width="800" height="450" fill="url(#g2)"/>
+
+  <!-- resume -->
+  <rect x="120" y="45" width="260" height="360" rx="16" fill="#fafafa"/>
+  <circle cx="168" cy="98" r="26" fill="#8b5cf6"/>
+  <circle cx="168" cy="90" r="9" fill="#ede9fe"/><path d="M152 112a16 12 0 0 1 32 0" fill="#ede9fe"/>
+  <rect x="206" y="84" width="130" height="12" rx="6" fill="#18181b"/>
+  <rect x="206" y="104" width="90" height="8" rx="4" fill="#a1a1aa"/>
+  <g>
+    <rect x="144" y="150" width="80" height="9" rx="4.5" fill="#7c3aed"/>
+    <rect x="144" y="170" width="210" height="7" rx="3.5" fill="#d4d4d8"/><rect x="144" y="185" width="190" height="7" rx="3.5" fill="#d4d4d8"/><rect x="144" y="200" width="200" height="7" rx="3.5" fill="#d4d4d8"/>
+    <rect x="144" y="228" width="70" height="9" rx="4.5" fill="#7c3aed"/>
+    <rect x="144" y="248" width="200" height="7" rx="3.5" fill="#d4d4d8"/><rect x="144" y="263" width="170" height="7" rx="3.5" fill="#d4d4d8"/>
+    <rect x="144" y="292" width="60" height="9" rx="4.5" fill="#7c3aed"/>
+    <rect x="144" y="312" width="56" height="20" rx="10" fill="#ede9fe"/><rect x="206" y="312" width="66" height="20" rx="10" fill="#ede9fe"/><rect x="278" y="312" width="50" height="20" rx="10" fill="#ede9fe"/>
+    <rect x="144" y="338" width="70" height="20" rx="10" fill="#ede9fe"/><rect x="220" y="338" width="54" height="20" rx="10" fill="#ede9fe"/>
+  </g>
+  <!-- scan line -->
+  <rect x="112" y="226" width="276" height="3" rx="1.5" fill="#22d3ee" fill-opacity=".9"/>
+  <rect x="112" y="200" width="276" height="26" fill="#22d3ee" fill-opacity=".08"/>
+
+  <!-- ATS score ring -->
+  <circle cx="570" cy="190" r="92" fill="none" stroke="#fff" stroke-opacity=".1" stroke-width="18"/>
+  <circle cx="570" cy="190" r="92" fill="none" stroke="url(#ring)" stroke-width="18" stroke-linecap="round" stroke-dasharray="470 578" transform="rotate(-90 570 190)"/>
+  <text x="570" y="200" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="800" fill="#fff" text-anchor="middle">ATS</text>
+  <text x="570" y="226" font-family="Consolas, monospace" font-size="13" letter-spacing="3" fill="#c4b5fd" text-anchor="middle">SCORE</text>
+
+  <!-- section bars -->
+  <g>
+    <rect x="470" y="320" width="200" height="10" rx="5" fill="#fff" fill-opacity=".1"/><rect x="470" y="320" width="170" height="10" rx="5" fill="#a78bfa"/>
+    <rect x="470" y="345" width="200" height="10" rx="5" fill="#fff" fill-opacity=".1"/><rect x="470" y="345" width="130" height="10" rx="5" fill="#60a5fa"/>
+    <rect x="470" y="370" width="200" height="10" rx="5" fill="#fff" fill-opacity=".1"/><rect x="470" y="370" width="185" height="10" rx="5" fill="#22d3ee"/>
+  </g>
+</svg>

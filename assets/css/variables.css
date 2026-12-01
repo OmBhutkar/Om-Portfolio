@@ -1,0 +1,119 @@
+/* ==========================================================================
+   VARIABLES — colours, fonts, spacing for both themes.
+   Change the accent colours here and the whole site follows.
+   ========================================================================== */
+
+:root {
+  /* Fonts */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: clamp(16px, 4vw, 32px);
+  --nav-h: 92px;
+
+  /* Radius */
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --radius-full: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+}
+
+/* ---------- Dark theme (default) ---------- */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #06070d;
+  --bg-elev: #0c0e19;
+  --card: rgba(255, 255, 255, .028);
+  --card-hover: rgba(255, 255, 255, .05);
+  --border: rgba(255, 255, 255, .08);
+  --border-strong: rgba(255, 255, 255, .16);
+
+  --text: #f1f2fb;
+  --text-2: #c5c9e0;
+  --text-3: #959ab6;
+
+  --accent: #a78bfa;
+  --accent-2: #60a5fa;
+  --accent-3: #2dd4bf;
+  --success: #34d399;
+
+  --grad: linear-gradient(120deg, #c4b5fd 0%, #818cf8 35%, #60a5fa 65%, #2dd4bf 100%);
+  --grad-btn: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 100%);
+
+  --tag-bg: rgba(167, 139, 250, .08);
+  --tag-border: rgba(167, 139, 250, .22);
+  --tag-text: #c4b5fd;
+
+  --btn-shadow: 0 10px 30px -10px rgba(139, 92, 246, .6);
+  --btn-shadow-hover: 0 16px 40px -10px rgba(139, 92, 246, .75);
+
+  --shadow: 0 24px 60px -24px rgba(0, 0, 0, .7);
+  --glow: 0 0 0 1px rgba(167, 139, 250, .22), 0 24px 70px -20px rgba(139, 92, 246, .45);
+
+  --nav-bg: rgba(12, 13, 24, .66);
+  --backdrop: rgba(3, 4, 10, .66);
+  --grid-line: rgba(255, 255, 255, .035);
+  --orb-1: rgba(139, 92, 246, .22);
+  --orb-2: rgba(59, 130, 246, .17);
+  --orb-3: rgba(45, 212, 191, .11);
+  --spot: rgba(167, 139, 250, .10);
+  --cursor-glow: rgba(139, 92, 246, .09);
+
+  /* Dark brand logos (GitHub, Flask…) get inverted so they stay visible */
+  --dark-logo-filter: invert(1) brightness(1.4);
+}
+
+/* ---------- Light theme (default) — minimal off-white, ink & teal ---------- */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f6f6f3;
+  --bg-elev: #ffffff;
+  --card: #ffffff;
+  --card-hover: #ffffff;
+  --border: rgba(17, 17, 17, .10);
+  --border-strong: rgba(17, 17, 17, .20);
+
+  --text: #111111;
+  --text-2: #4a4a4a;
+  --text-3: #707070;
+
+  --accent: #0f766e;
+  --accent-2: #2563eb;
+  --accent-3: #7c3aed;
+  --success: #0f766e;
+
+  --grad: linear-gradient(120deg, #0f766e 0%, #2563eb 55%, #7c3aed 100%);
+  --grad-btn: linear-gradient(#111111, #111111);
+
+  --tag-bg: rgba(15, 118, 110, .06);
+  --tag-border: rgba(15, 118, 110, .18);
+  --tag-text: #0f766e;
+
+  --btn-shadow: 0 8px 20px -12px rgba(0, 0, 0, .45);
+  --btn-shadow-hover: 0 14px 28px -12px rgba(0, 0, 0, .5);
+
+  --shadow: 0 20px 40px -28px rgba(0, 0, 0, .25);
+  --glow: 0 0 0 1px rgba(17, 17, 17, .06), 0 20px 40px -24px rgba(0, 0, 0, .22);
+
+  --nav-bg: rgba(246, 246, 243, .82);
+  --backdrop: rgba(17, 17, 17, .3);
+  --grid-line: rgba(17, 17, 17, .03);
+  --orb-1: rgba(255, 255, 255, .9);
+  --orb-2: rgba(15, 118, 110, .05);
+  --orb-3: rgba(255, 255, 255, .7);
+  --spot: rgba(15, 118, 110, .04);
+  --cursor-glow: rgba(15, 118, 110, .03);
+
+  --dark-logo-filter: none;
+}

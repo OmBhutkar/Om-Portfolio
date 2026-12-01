@@ -202,5 +202,27 @@ PORTFOLIO.projects = [
     period: "Personal project",
     status: "Completed",
     links: {}
+  },
+  {
+    id: "vaultmind",
+    title: "VaultMind — Private Document Q&A Assistant",
+    summary: "Offline, privacy-first assistant that lets users search their own documents and get answers with cited sources.",
+    description: "A multi-user document vault with a chat assistant that runs fully offline. It pulls text from PDFs, Office files and scanned images, searches them with combined semantic and keyword search, and answers questions with a local LLM, citing the source for every answer.",
+    highlights: [
+      "Text extraction from PDFs, Office files and scanned images (OCR)",
+      "Hybrid semantic + keyword search with result re-ranking",
+      "Local LLM answers with source citations and a grounding check",
+      "Quantized embedding model (INT8 ONNX) that loads about 9× faster",
+      "Voice questions and per-user data isolation",
+      "700+ automated tests"
+    ],
+    category: ["genai", "nlp"],
+    tech: ["Python", "Flask", "OCR", "LangChain", "Vector DB", "Embeddings", "Local LLM", "ONNX", "Speech-to-Text", "Docker", "Pytest"],
+    emoji: "🔐",
+    image: "assets/images/projects/vaultmind.svg",
+    accent: "#6366f1",
+    period: "2026",
+    status: "Completed",
+    links: {}
   }
 ];

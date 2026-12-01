@@ -221,7 +221,7 @@ PORTFOLIO.projects = [
     emoji: "🔐",
     image: "assets/images/projects/vaultmind.svg",
     accent: "#6366f1",
-    period: "2026",
+    period: "2025",
     status: "Completed",
     links: {}
   }

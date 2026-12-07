@@ -246,5 +246,26 @@ PORTFOLIO.projects = [
     period: "Personal project",
     status: "Completed",
     links: {}
+  },
+  {
+    id: "vitalmind",
+    title: "VitalMind — AI Home Healthcare Monitoring",
+    summary: "AI platform that helps caregivers track patient vitals, spot health risks early with ML, and plan care with LLM-generated guidance.",
+    description: "A home healthcare platform for caregivers that brings patient records, vital-sign monitoring and AI guidance into one place. It combines rule-based clinical risk scoring, machine learning for anomalies and trends, and an LLM for care plans and patient-specific questions. Built as a prototype decision-support tool, not a replacement for professional medical advice.",
+    highlights: [
+      "Weighted 0–100 risk score from vitals, with a live preview during data entry",
+      "Isolation Forest anomaly detection and Linear Regression trend analysis",
+      "Care plans, medication schedules and a care chatbot powered by Groq (Llama 3)",
+      "bcrypt login with role-based access for five user types",
+      "Interactive Plotly dashboards and exportable patient and analytics reports"
+    ],
+    category: ["ml", "genai", "data"],
+    tech: ["Python", "Streamlit", "Scikit-learn", "Groq AI", "Llama 3", "Pandas", "NumPy", "Plotly", "bcrypt"],
+    emoji: "🩺",
+    image: "assets/images/projects/vitalmind.svg",
+    accent: "#f43f5e",
+    period: "Personal project",
+    status: "Prototype",
+    links: {}
   }
 ];

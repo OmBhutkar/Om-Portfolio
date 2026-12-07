@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#04130e"/><stop offset="1" stop-color="#082219"/></linearGradient>
+    <radialGradient id="g1" cx=".3" cy=".4" r=".55"><stop offset="0" stop-color="#10b981" stop-opacity=".42"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx=".85" cy=".85" r=".5"><stop offset="0" stop-color="#facc15" stop-opacity=".14"/><stop offset="1" stop-color="#facc15" stop-opacity="0"/></radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".05"/></pattern>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#047857"/></linearGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399" stop-opacity=".35"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+  <rect width="800" height="450" fill="url(#g1)"/>
+  <rect width="800" height="450" fill="url(#g2)"/>
+
+  <!-- bank card -->
+  <g transform="rotate(-8 210 170)">
+    <rect x="100" y="95" width="230" height="140" rx="16" fill="url(#card)"/>
+    <rect x="122" y="128" width="34" height="26" rx="5" fill="#fde68a" fill-opacity=".9"/>
+    <rect x="122" y="182" width="150" height="9" rx="4.5" fill="#fff" fill-opacity=".75"/>
+    <rect x="122" y="202" width="80" height="7" rx="3.5" fill="#fff" fill-opacity=".5"/>
+    <circle cx="290" cy="205" r="13" fill="#fff" fill-opacity=".35"/>
+    <circle cx="306" cy="205" r="13" fill="#fff" fill-opacity=".2"/>
+  </g>
+
+  <!-- portfolio chart -->
+  <rect x="100" y="270" width="250" height="120" rx="16" fill="#fff" fill-opacity=".05" stroke="#34d399" stroke-opacity=".35"/>
+  <rect x="120" y="288" width="70" height="8" rx="4" fill="#fff" fill-opacity=".4"/>
+  <text x="330" y="298" text-anchor="end" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#4ade80">+12.4%</text>
+  <path d="M120 370L160 352L195 360L230 334L265 342L300 316L330 322V378H120Z" fill="url(#area)"/>
+  <path d="M120 370L160 352L195 360L230 334L265 342L300 316L330 322" stroke="#34d399" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="300" cy="316" r="5" fill="#34d399"/>
+
+  <!-- AI assistant chat -->
+  <rect x="470" y="92" width="230" height="50" rx="18" fill="#10b981"/>
+  <rect x="492" y="110" width="140" height="9" rx="4.5" fill="#022c22" fill-opacity=".55"/>
+  <rect x="492" y="125" width="96" height="7" rx="3.5" fill="#022c22" fill-opacity=".35"/>
+  <rect x="440" y="160" width="270" height="134" rx="18" fill="#fff" fill-opacity=".06" stroke="#34d399" stroke-opacity=".5"/>
+  <circle cx="474" cy="196" r="16" fill="#10b981" fill-opacity=".25" stroke="#34d399"/>
+  <text x="474" y="202" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#6ee7b7">₹</text>
+  <rect x="500" y="190" width="150" height="8" rx="4" fill="#fff" fill-opacity=".38"/>
+  <rect x="466" y="222" width="210" height="8" rx="4" fill="#fff" fill-opacity=".26"/>
+  <rect x="466" y="240" width="170" height="8" rx="4" fill="#fff" fill-opacity=".26"/>
+  <!-- mini budget bars -->
+  <rect x="466" y="262" width="60" height="14" rx="7" fill="#34d399" fill-opacity=".7"/>
+  <rect x="532" y="262" width="40" height="14" rx="7" fill="#facc15" fill-opacity=".7"/>
+  <rect x="578" y="262" width="26" height="14" rx="7" fill="#f87171" fill-opacity=".7"/>
+  <rect x="440" y="312" width="270" height="42" rx="14" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".12"/>
+  <rect x="460" y="329" width="140" height="7" rx="3.5" fill="#fff" fill-opacity=".2"/>
+  <circle cx="686" cy="333" r="13" fill="#10b981"/>
+  <path d="M680 333h12M687 328l5 5-5 5" stroke="#022c22" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

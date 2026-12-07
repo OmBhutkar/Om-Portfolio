@@ -82,5 +82,5 @@ PORTFOLIO.profile = {
 };
 
 PORTFOLIO.settings = {
-  projectsPerPage: 9   // projects shown before the "Show all" button appears
+  projectsPerPage: 12  // projects shown before the "Show all" button appears
 };

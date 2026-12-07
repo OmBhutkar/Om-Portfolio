@@ -224,5 +224,27 @@ PORTFOLIO.projects = [
     period: "2025",
     status: "Completed",
     links: {}
+  },
+  {
+    id: "finsage",
+    title: "FinSage — A Wise Financial Advisor in Your Pocket",
+    summary: "AI-powered digital banking app for transfers, bill payments, live currency exchange, investments and insurance, with a smart finance assistant.",
+    description: "A full-featured digital banking and money-management app built with Streamlit, plus a companion C++ console version. Users can manage accounts, transfer money, pay bills, exchange currencies at live rates, track investments, buy insurance and book flights, while an AI assistant answers questions using their own balance and spending data.",
+    highlights: [
+      "PIN-protected transfers, bill payments and live exchange across 13 currencies",
+      "AI finance assistant (Groq, Llama 3.3) that answers using the user's own spending data",
+      "Stock and mutual fund portfolio with live prices and interactive Plotly charts",
+      "Secure sign-up with hashed passwords and PINs, plus email OTP and password reset",
+      "PDF/CSV statements, QR codes and graceful fallbacks when APIs are down",
+      "Same banking logic also built as a C++11 console application"
+    ],
+    category: ["genai", "data"],
+    tech: ["Python", "Streamlit", "C++", "Groq AI", "Pandas", "Plotly", "ReportLab", "SendGrid", "Alpha Vantage"],
+    emoji: "💰",
+    image: "assets/images/projects/finsage.svg",
+    accent: "#10b981",
+    period: "Personal project",
+    status: "Completed",
+    links: {}
   }
 ];

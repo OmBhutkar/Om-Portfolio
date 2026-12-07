@@ -267,5 +267,29 @@ PORTFOLIO.projects = [
     period: "Personal project",
     status: "Prototype",
     links: {}
+  },
+  {
+    id: "edugen",
+    title: "EduGen — Generative AI for Personalised Learning",
+    summary: "Multi-model generative AI framework that automatically creates summaries, study notes, MCQs and STEM visuals. IEEE published.",
+    description: "A multi-model generative AI framework for creating personalised educational resources on demand. It combines Transformers, GANs, VAEs and diffusion models to turn learning content into summaries, study notes, assessment questions and STEM visuals, supporting adaptive and accessible learning. The research is published in IEEE Xplore.",
+    highlights: [
+      "Transformer models (BERT, T5, GPT) for summaries, study notes and MCQs",
+      "GANs, VAEs and diffusion models for STEM diagrams and visuals",
+      "Multi-model architecture that picks the right generator for each resource type",
+      "Personalised, adaptive content for more accessible learning",
+      "Published as peer-reviewed research in IEEE Xplore (May 2026)"
+    ],
+    category: ["genai", "dl", "nlp"],
+    tech: ["Python", "Transformers", "BERT", "T5", "GPT", "GANs", "VAE", "Diffusion Models"],
+    emoji: "🎓",
+    image: "assets/images/projects/edugen.svg",
+    accent: "#3b82f6",
+    period: "IEEE · May 2026",
+    status: "Published",
+    featured: true,
+    links: {
+      paper: "https://ieeexplore.ieee.org/document/11507192"
+    }
   }
 ];

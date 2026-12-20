@@ -510,3 +510,15 @@
   .pub-stats { gap: 6px; }
   .cert-card { align-items: flex-start; }
 }
+
+/* ---------- Reading ---------- */
+.reading-card {
+  max-width: 920px; margin-inline: auto;
+  padding: clamp(28px, 5vw, 52px);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+}
+.reading-title { margin: 22px 0 16px; font-family: var(--font-display); font-size: clamp(2.1rem, 5vw, 3.2rem); font-weight: 700; line-height: 1.08; letter-spacing: -.04em; }
+.reading-text { max-width: 680px; margin-bottom: 14px; font-size: 1.05rem; line-height: 1.7; color: var(--text-2); }
+.reading-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 28px; }
+.reading-tags .tag { font-family: var(--font-mono); }
